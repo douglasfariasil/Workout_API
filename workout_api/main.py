@@ -15,4 +15,4 @@ def read_item(item_id: int, q: Union[str, None] = None):
     return {"item_id": item_id, "q": q}
 
 
-# @uvicorn workout_api.main:app --reload para rodar o servidor FastAPI
+# @uvicorn workout_api.main:app --reload para rodar o servidor FastAPI :=> ([{'make run'}])
