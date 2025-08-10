@@ -12,6 +12,4 @@ class CentroTreinamento(BaseModel):
     nome: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     endereco: Mapped[str] = mapped_column(String(60), nullable=False)
     proprietario: Mapped[str] = mapped_column(String(30), nullable=False)
-    atleta: Mapped["AtletaModel"] = relationship(
-        back_populates="centro_treinamento", uselist=False
-    )
+    atleta: Mapped["AtletaModel"] = relationship(back_populates="centro_treinamento")

@@ -6,5 +6,5 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 class BaseModel(DeclarativeBase):
     id: Mapped[UUID] = mapped_column(
-        PG_UUID(as_uuid=True), default=uuid4, nullable=True
+        PG_UUID(as_uuid=True), default=uuid4, nullable=False
     )

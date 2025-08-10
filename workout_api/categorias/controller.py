@@ -44,13 +44,13 @@ async def query(db_session: DatabaseDependency) -> list[CategoriaOut]:
 
 @router.get(
     "/{id}",
-    summary="Consultar Categoria por ID",
+    summary="Consultar Categoria por id",
     status_code=status.HTTP_200_OK,
     response_model=CategoriaOut,
 )
-async def query(id: UUID4, db_session: DatabaseDependency) -> CategoriaOut:
+async def get(id: UUID4, db_session: DatabaseDependency) -> CategoriaOut:
     categoria: CategoriaOut = (
-        (await db_session.execute(select(CategoriaModel).filter_br(id=id)))
+        await db_session.execute(select(CategoriaModel).filter_br(id=id))
         .scalars()
         .first()
     )
@@ -58,6 +58,6 @@ async def query(id: UUID4, db_session: DatabaseDependency) -> CategoriaOut:
     if not categoria:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Categoria with id {id} not found",
+            detail=f"Categoria não encontrada no id: {id} not found",
         )
     return categoria

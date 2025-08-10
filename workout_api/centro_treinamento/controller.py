@@ -1,8 +1,8 @@
-import select
 from uuid import uuid4
 
 from fastapi import APIRouter, Body, HTTPException, status
 from pydantic import UUID4
+from sqlalchemy.future import select
 
 from workout_api.centro_treinamento.models import CentroTreinamentoModel
 from workout_api.centro_treinamento.schemas import (
@@ -20,7 +20,7 @@ router = APIRouter()
     status_code=status.HTTP_201_CREATED,
     response_model=CentroTreinamentoOut,
 )
-async def create_centro_treinamento(
+async def post(
     db_session: DatabaseDependency,
     centro_treinamento_id: CentroTreinamentoIn = Body(...),
 ) -> CentroTreinamentoOut:
@@ -57,9 +57,9 @@ async def query(db_session: DatabaseDependency) -> list[CentroTreinamentoOut]:
     status_code=status.HTTP_200_OK,
     response_model=CentroTreinamentoOut,
 )
-async def query_by(id: UUID4, db_session: DatabaseDependency) -> CentroTreinamentoOut:
+async def get(id: UUID4, db_session: DatabaseDependency) -> CentroTreinamentoOut:
     centro_treinamento_out: CentroTreinamentoOut = (
-        (await db_session.execute(select(CentroTreinamentoModel).filter_by(id=id)))
+        await db_session.execute(select(CentroTreinamentoModel).filter_by(id=id))
         .scalars()
         .first()
     )
