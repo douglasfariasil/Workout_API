@@ -1,10 +1,9 @@
 from fastapi import FastAPI
-
-from workout_api.routers import api_router
+from fastapi_pagination import add_pagination
+from routes.atleta import router as atleta_router
 
 app = FastAPI()
 
-app = FastAPI(title="Workout API", version="1.0.0")
-app.include_router(api_router)
+app.include_router(atleta_router)
 
-# @uvicorn workout_api.main:app --reload para rodar o servidor FastAPI :=> ([{'make run'}])
+add_pagination(app)

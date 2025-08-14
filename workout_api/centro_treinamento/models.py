@@ -5,7 +5,7 @@ from workout_api.atleta.models import AtletaModel
 from workout_api.contrib.models import BaseModel
 
 
-class CentroTreinamento(BaseModel):
+class CentroTreinamentoModel(BaseModel):
     __tablename__ = "centros_treinamento"
 
     pk_id: Mapped[int] = mapped_column(Integer, primary_key=True)

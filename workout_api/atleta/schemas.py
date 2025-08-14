@@ -1,7 +1,8 @@
 from typing import Annotated, Optional
 
-from pydantic import Field, PositiveFloat
+from pydantic import BaseModel, Field, PositiveFloat
 
+from workout_api import atleta
 from workout_api.categorias.schemas import CategoriaIn
 from workout_api.centro_treinamento.schemas import CentroTreinamentoAtleta
 from workout_api.contrib.schemas import BaseSchema, OutMixin
@@ -31,10 +32,10 @@ class Atleta(BaseSchema):
         CentroTreinamentoAtleta, Field(description="Centro de treinamento do atleta")
     ]
 
-    class AtletaIn(Atleta):
+    class AtletaIn(atleta):
         pass
 
-    class AtletaOut(Atleta, OutMixin):
+    class AtletaOut(atleta, OutMixin):
         pass
 
     class AtletaUpdate(BaseSchema):
@@ -45,3 +46,9 @@ class Atleta(BaseSchema):
         idade: Annotated[
             Optional[int], Field(None, description="Idade do atleta", example=25, ge=0)
         ]
+
+
+class AtletaResponse(BaseModel):
+    nome: str
+    centro_treinamento: str
+    categoria: str
