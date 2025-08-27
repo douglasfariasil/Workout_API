@@ -1,10 +1,30 @@
-version: "3"
+version: "3.8"
 services:
   db:
-    image: postgres:11-alpine
+    image: mysql:8.0
+    restart: always
     environment:
-      POSTGRES_USER: workout
-      POSTGRES_PASSWORD: workout
-      POSTGRES_DB: workout
+      MYSQL_ROOT_PASSWORD: workoutapi    # A senha do usuário root
+      MYSQL_DATABASE: workoutapi
+      MYSQL_USER: workoutapi
+      MYSQL_HOST: db   # O nome do host para a sua aplicação será o nome do serviço
     ports:
-      - "5432:5432"
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  app:
+    build: .
+    command: uvicorn workout_api.main:app --reload
+    depends_on:
+      - db
+    environment:
+      MYSQL_USER: workoutapi
+      MYSQL_PASSWORD: workoutapi
+      MYSQL_HOST: db
+      MYSQL_DATABASE: workoutapi
+    volumes:
+      - .:/app
+
+volumes:
+  db_data:

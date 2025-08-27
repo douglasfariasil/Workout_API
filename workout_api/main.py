@@ -1,9 +1,15 @@
 from fastapi import FastAPI
-from fastapi_pagination import add_pagination
-from routes.atleta import router as atleta_router
 
-app = FastAPI()
+from workout_api.routers import api_router
 
-app.include_router(atleta_router)
+# app = FastAPI()
 
-add_pagination(app)
+# app.include_router(atleta_router)
+
+# add_pagination(app)
+
+
+app = FastAPI(title="WorkoutApi")
+
+
+app.include_router(api_router)
