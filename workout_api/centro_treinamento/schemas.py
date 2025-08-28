@@ -5,7 +5,7 @@ from pydantic import UUID4, Field
 from workout_api.contrib.schemas import BaseSchema
 
 
-class CentroTreinamento(BaseSchema):
+class CentroTreinamentoIn(BaseSchema):
     nome: Annotated[
         str,
         Field(
@@ -32,5 +32,5 @@ class CentroTreinamento(BaseSchema):
     ]
 
 
-class CentroTreinamentoResponse(CentroTreinamento):
+class CentroTreinamentoResponse(CentroTreinamentoIn):
     id: Annotated[UUID4, Field(description="ID do centro de treinamento")]

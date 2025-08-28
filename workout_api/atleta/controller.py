@@ -86,7 +86,7 @@ async def post(db_session: DatabaseDependency, atleta_in: AtletaIn = Body(...)):
 )
 async def query(db_session: DatabaseDependency) -> list[AtletaOut]:
     atletas: list[AtletaOut] = (
-        await db_session.execute(select(AtletaModel)).scalars().all()
+        (await db_session.execute(select(AtletaModel))).scalars().all()
     )
 
     return [AtletaOut.model_validate(atleta) for atleta in atletas]
@@ -100,7 +100,9 @@ async def query(db_session: DatabaseDependency) -> list[AtletaOut]:
 )
 async def get(id: UUID4, db_session: DatabaseDependency) -> AtletaOut:
     atleta: AtletaOut = (
-        await db_session.execute(select(AtletaModel).filter_by(id=id)).scalars().first()
+        (await db_session.execute(select(AtletaModel).filter_by(id=id)))
+        .scalars()
+        .first()
     )
 
     if not atleta:
@@ -126,6 +128,7 @@ async def patch(
         .scalars()
         .first()
     )
+
     if not atleta:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -148,7 +151,7 @@ async def patch(
     status_code=status.HTTP_204_NO_CONTENT,
 )
 async def delete(id: UUID4, db_session: DatabaseDependency) -> None:
-    atleta: AtletaModel = (
+    atleta: AtletaOut = (
         (await db_session.execute(select(AtletaModel).filter_by(id=id)))
         .scalars()
         .first()
