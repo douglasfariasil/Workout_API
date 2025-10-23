@@ -1,0 +1,33 @@
+{
+    "cSpell.words": [
+        "altura",
+        "asyncpg",
+        "atleta",
+        "atletas",
+        "categoria",
+        "categorias",
+        "centro",
+        "Consulta",
+        "Consultar",
+        "Criar",
+        "datefmt",
+        "Deletar",
+        "Editar",
+        "encontrada",
+        "encontrado",
+        "erro",
+        "idade",
+        "inserir",
+        "João",
+        "levelname",
+        "NOTSET",
+        "Ocorreu",
+        "pelo",
+        "poolclass",
+        "qualname",
+        "selectin",
+        "sexo",
+        "sqlalchemy",
+        "treinamento"
+    ]
+}

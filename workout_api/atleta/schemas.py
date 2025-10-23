@@ -2,6 +2,7 @@ from typing import Annotated, Optional
 
 from pydantic import Field, PositiveFloat
 
+from workout_api import atleta
 from workout_api.categorias.schemas import CategoriaIn
 from workout_api.centro_treinamento.schemas import CentroTreinamentoAtleta
 from workout_api.contrib.schemas import BaseSchema, OutMixin
@@ -31,10 +32,10 @@ class Atleta(BaseSchema):
         CentroTreinamentoAtleta, Field(description="Centro de treinamento do atleta")
     ]
 
-    class AtletaIn(Atleta):
+    class AtletaIn(atleta):
         pass
 
-    class AtletaOut(Atleta, OutMixin):
+    class AtletaOut(atleta, OutMixin):
         pass
 
     class AtletaUpdate(BaseSchema):
